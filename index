@@ -1,0 +1,6 @@
+git init
+git add index.html FM.png
+git commit -m "Initial upload: Personal Blog FerdyFM1977"
+git branch -M main
+git remote add origin https://github.com/eramarindocorp-EmAP/personal-blog-profil-strategis.git
+git push -u origin main
