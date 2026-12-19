@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FerdyFM1977 — Ir. Ferdynand Marthing | Personal Blog & Profil Strategis</title>
+  <meta name="description" content="Ruang pemikiran dan dokumentasi personal Ir. Ferdynand Marthing — Pendiri & Direktur Utama Eramarindo Corporation (PT. Eramarindo Anugerah Pratama). Leadership, Strategy, Integrity, Progress." />
+
+  <!-- Google Fonts: Playfair Display, Merriweather & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070E1F',
+              900: '#0B1630',
+              800: '#132247',
+              700: '#1E367B',
+              600: '#274596',
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#FBBF24',
+              500: '#D4AF37',
+              600: '#B8941F',
+              700: '#9A7812',
+            },
+            ivory: '#FAF9F6'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Merriweather"', 'Georgia', 'serif'],
+            editorial: ['"Merriweather"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Executive Custom Aesthetics & Subtle Textures */
+    .bg-grid-navy {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 45%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.3), 0 24px 50px -16px rgba(7, 14, 31, 0.55);
+    }
+
+    /* Thin Gold Reading Progress Bar at Top */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #D4AF37, #FBBF24, #FDE68A);
+      z-index: 60;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Book Cover 3D Hover Effect */
+    .book-cover {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      box-shadow: -6px 10px 24px rgba(11, 22, 48, 0.28), inset 4px 0 10px rgba(255, 255, 255, 0.12);
+    }
+    .book-card:hover .book-cover {
+      transform: translateY(-6px) rotateY(-4deg);
+      box-shadow: -12px 18px 34px rgba(11, 22, 48, 0.38), inset 4px 0 12px rgba(255, 255, 255, 0.18);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navigation active link indicator */
+    .nav-link.active {
+      color: #D4AF37;
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #D4AF37;
+      border-radius: 9999px;
+    }
+
+    /* Quote Slide Transition */
+    .quote-slide {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Reader Modal Dark Mode */
+    .reader-dark {
+      background-color: #0B1630 !important;
+      color: #E2E8F0 !important;
+    }
+    .reader-dark .reader-prose p {
+      color: #CBD5E1 !important;
+    }
+    .reader-dark .reader-footer {
+      background-color: #070E1F !important;
+      border-color: rgba(255,255,255,0.12) !important;
+      color: #94A3B8 !important;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-slate-800 font-sans antialiased selection:bg-gold-400/30 selection:text-navy-900">
+
+  <!-- Thin Gold Reading Progress Bar -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- ===================== 1. HEADER / NAVIGATION BAR ===================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo with FM.png Avatar -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="relative w-10 h-10 rounded-full overflow-hidden bg-navy-900 flex items-center justify-center border-2 border-gold-500/80 shadow-sm group-hover:border-gold-400 transition-colors shrink-0">
+            <img
+              src="FM.png"
+              alt="Ir. Ferdynand Marthing"
+              class="fm-portrait w-full h-full object-cover object-top"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="fm-monogram hidden font-serif font-bold text-gold-400 text-sm tracking-wider">FM</span>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif font-bold text-navy-900 text-lg tracking-tight">FerdyFM1977</div>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-slate-500 font-medium">Ir. Ferdynand Marthing</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+          <a href="#beranda" class="nav-link relative py-1 hover:text-navy-900 transition-colors">Beranda</a>
+          <a href="#artikel" class="nav-link relative py-1 hover:text-navy-900 transition-colors">Artikel</a>
+          <a href="#tentang" class="nav-link relative py-1 hover:text-navy-900 transition-colors">Profil</a>
+          <a href="#governance" class="nav-link relative py-1 hover:text-navy-900 transition-colors">Tata Kelola</a>
+          <a href="#buku" class="nav-link relative py-1 hover:text-navy-900 transition-colors">E-Book</a>
+          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-900/5 border border-navy-900/10 text-[11px] font-semibold text-navy-900">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+            Edisi Desember 2026
+          </span>
+          <a href="#kontak" class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-navy-700 transition-colors shadow-sm">
+            <span>Kontak</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gold-400"></i>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="lg:hidden p-2.5 rounded-lg text-navy-900 hover:bg-slate-100 transition-colors">
+          <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+          <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-slate-200 shadow-lg">
+      <div class="px-4 pt-3 pb-6 space-y-1">
+        <a href="#beranda" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Beranda</a>
+        <a href="#artikel" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Ruang Editorial &amp; Artikel</a>
+        <a href="#tentang" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Profil Eksekutif &amp; Karier</a>
+        <a href="#governance" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">9 Pilar Tata Kelola</a>
+        <a href="#buku" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Katalog E-Book</a>
+        <a href="#kontak" class="mobile-nav-link mt-2 block px-3 py-3 rounded-lg text-base font-semibold bg-navy-900 text-white text-center">Kontak &amp; Kolaborasi</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 2. HERO SECTION ===================== -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-navy-900 text-white overflow-hidden">
+      <!-- Subtle Executive Background Pattern -->
+      <div class="absolute inset-0 bg-grid-navy opacity-70 pointer-events-none"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-navy-700/50 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/35 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              <span class="text-[11px] sm:text-xs font-semibold tracking-[0.15em] text-gold-300 uppercase">One Gate &ndash; One Standard &ndash; One Command</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white">
+                Ir. Ferdynand <span class="gold-gradient-text block sm:inline">Marthing</span>
+              </h1>
+              <p class="text-xs sm:text-sm font-semibold tracking-[0.22em] text-gold-400 uppercase">
+                Leadership &bull; Strategy &bull; Integrity &bull; Progress
+              </p>
+            </div>
+
+            <div class="border-l-2 border-gold-500 pl-5 py-1">
+              <p class="font-serif italic text-xl sm:text-2xl text-slate-100 leading-snug">
+                &ldquo;Think Strategically. Act Responsibly. Lead with Integrity.&rdquo;
+              </p>
+              <p class="mt-2 text-sm font-medium text-gold-300/90">
+                Founder &amp; President Director &bull; Eramarindo Corporation (PT. Eramarindo Anugerah Pratama)
+              </p>
+            </div>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Ruang pemikiran dan dokumentasi personal untuk berbagi refleksi kepemimpinan, arsitektur strategi, tata kelola korporasi, ketahanan energi, serta karya e-book dalam membangun organisasi yang bertanggung jawab dan berkelanjutan.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#artikel" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gold-500 text-navy-950 font-semibold text-sm hover:bg-gold-400 transition-all shadow-lg shadow-gold-500/20">
+                <span>Jelajahi Artikel</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+              <a href="#buku" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/20 font-semibold text-sm hover:bg-white/15 transition-all backdrop-blur-sm">
+                <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i>
+                <span>Katalog E-Book</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Portrait Frame with Gold Corner Accents -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-sm">
+              <!-- Gold Corner Accents -->
+              <div class="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2 border-gold-400 rounded-tl-xl pointer-events-none"></div>
+              <div class="absolute -bottom-3 -right-3 w-12 h-12 border-b-2 border-r-2 border-gold-400 rounded-br-xl pointer-events-none"></div>
+
+              <div class="relative rounded-2xl overflow-hidden bg-navy-800 gold-border-glow border border-white/15 group">
+                <div class="aspect-[4/5] w-full bg-navy-950 relative overflow-hidden flex items-center justify-center">
+                  <img
+                    src="FM.png"
+                    alt="Potret Eksekutif Ir. Ferdynand Marthing"
+                    class="fm-portrait w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <!-- Refined Navy & Gold Monogram Fallback -->
+                  <div class="fm-monogram hidden flex-col items-center justify-center text-center p-8 w-full h-full bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950">
+                    <div class="w-28 h-28 rounded-full border-2 border-gold-400/70 bg-navy-900 flex items-center justify-center shadow-lg mb-4">
+                      <span class="font-serif text-4xl font-bold gold-gradient-text tracking-wider">FM</span>
+                    </div>
+                    <p class="text-xs text-slate-300 max-w-[210px] leading-relaxed">
+                      Klik tombol di sudut kanan atas untuk memuat foto <strong class="text-gold-300">FM.png</strong> dari perangkat Anda.
+                    </p>
+                  </div>
+
+                  <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/15 to-transparent pointer-events-none"></div>
+
+                  <!-- Interactive Ganti / Muat Foto Button -->
+                  <button
+                    type="button"
+                    onclick="document.getElementById('globalFotoInput').click()"
+                    title="Ganti atau Muat Foto Profil (FM.png)"
+                    class="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-navy-950/80 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/45 backdrop-blur-md text-xs font-semibold transition-all shadow-md"
+                  >
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <span>Ganti / Muat Foto</span>
+                  </button>
+                  <input type="file" id="globalFotoInput" accept="image/*" class="hidden" />
+
+                  <!-- Portrait Caption -->
+                  <div class="absolute bottom-0 inset-x-0 p-6 pointer-events-none">
+                    <div class="text-[11px] uppercase tracking-[0.18em] text-gold-400 font-semibold mb-1">Pemimpin Bisnis Strategis</div>
+                    <div class="font-serif text-xl font-bold text-white">Ir. Ferdynand Marthing</div>
+                    <div class="text-xs text-slate-300 mt-1">Founder &amp; President Director, Eramarindo Corporation</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2B. STATISTIK & SOROTAN EKSEKUTIF ===================== -->
+    <section class="relative z-10 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-lg shadow-navy-950/5">
+          <div class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">20+</div>
+          <div class="text-xs sm:text-sm font-semibold text-gold-700 mt-1">Tahun Pengalaman</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Energi, oilfield services &amp; industri</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-lg shadow-navy-950/5">
+          <div class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">9 Pilar</div>
+          <div class="text-xs sm:text-sm font-semibold text-gold-700 mt-1">Tata Kelola Korporasi</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Kerangka Eramarindo Governance</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-lg shadow-navy-950/5">
+          <div class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">3 Proyek</div>
+          <div class="text-xs sm:text-sm font-semibold text-gold-700 mt-1">E-Book Aktif</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Refleksi, spiritual &amp; dokumentasi AI</div>
+        </div>
+        <div class="bg-navy-900 rounded-2xl p-5 sm:p-6 border border-gold-400/40 shadow-lg shadow-navy-950/15 text-white">
+          <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400">Prinsip Dasar</div>
+          <div class="font-serif text-base sm:text-lg font-bold leading-snug mt-1.5">Commitment &bull; Excellent &bull; Trusted</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. INTERACTIVE QUOTE CAROUSEL ===================== -->
+    <section class="py-16 lg:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-3xl bg-white border border-slate-200/90 shadow-sm p-8 sm:p-12 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-gold-400 via-gold-500 to-navy-900"></div>
+          <div class="flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-5">
+              <i data-lucide="quote" class="w-4 h-4"></i>
+              <span>Filosofi &amp; Kutipan Pribadi</span>
+            </div>
+
+            <div class="min-h-[120px] sm:min-h-[110px] flex items-center justify-center w-full">
+              <blockquote id="quote-text" class="quote-slide font-serif italic text-2xl sm:text-3xl text-navy-900 leading-snug max-w-3xl">
+                &ldquo;Iman adalah jembatan dari yang tak terlihat menuju yang diyakini.&rdquo;
+              </blockquote>
+            </div>
+            <div id="quote-author" class="mt-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
+              Landasan Batin &bull; Ir. Ferdynand Marthing
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-7 flex items-center gap-4">
+              <button type="button" id="quote-prev" aria-label="Kutipan Sebelumnya" class="p-2.5 rounded-full border border-slate-200 text-navy-900 hover:bg-navy-900 hover:text-gold-400 hover:border-navy-900 transition-colors">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <div id="quote-dots" class="flex items-center gap-2"></div>
+              <button type="button" id="quote-next" aria-label="Kutipan Berikutnya" class="p-2.5 rounded-full border border-slate-200 text-navy-900 hover:bg-navy-900 hover:text-gold-400 hover:border-navy-900 transition-colors">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. RUANG EDITORIAL / BLOG ARTIKEL INTERAKTIF ===================== -->
+    <section id="artikel" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+          <div class="max-w-2xl">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-2">Ruang Editorial &bull; Personal Blog</div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Pemikiran &amp; Artikel Pilihan</h2>
+            <p class="mt-3 text-slate-600">
+              Kumpulan esai, refleksi kepemimpinan, analisis tata kelola, dan gagasan strategis Ir. Ferdynand Marthing. Simpan artikel favorit Anda dengan fitur <strong>Bookmark</strong>.
+            </p>
+          </div>
+          <!-- Real-time Article Search -->
+          <div class="w-full lg:w-80 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="article-search"
+              type="search"
+              placeholder="Cari judul atau topik artikel..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills + Bookmark Filter Toggle -->
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 reveal">
+          <div id="article-filters" class="flex flex-wrap gap-2">
+            <button data-cat="semua" class="article-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all">Semua</button>
+            <button data-cat="Leadership & Filosofi" class="article-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Leadership &amp; Filosofi</button>
+            <button data-cat="Strategi & Manajemen" class="article-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Strategi &amp; Manajemen</button>
+            <button data-cat="Tata Kelola & Risiko" class="article-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Tata Kelola &amp; Risiko</button>
+            <button data-cat="Bisnis & Investasi" class="article-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Bisnis &amp; Investasi</button>
+            <button data-cat="Teknologi & AI" class="article-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Teknologi &amp; AI</button>
+            <button data-cat="Catatan Pribadi" class="article-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Catatan Pribadi</button>
+          </div>
+
+          <button
+            id="bookmark-filter-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-gold-500/50 bg-gold-500/10 text-navy-900 hover:bg-gold-500/20 transition-all"
+          >
+            <i data-lucide="bookmark" class="w-4 h-4 text-gold-600"></i>
+            <span>Tersimpan</span>
+            <span id="bookmark-count" class="px-1.5 py-0.5 rounded-full bg-navy-900 text-gold-400 text-[10px] font-bold">0</span>
+          </button>
+        </div>
+
+        <!-- Articles Grid (Populated via JS) -->
+        <div id="articles-grid" class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+        <div id="articles-empty" class="hidden mt-10 p-10 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-slate-500 text-sm">
+          Tidak ada artikel yang cocok dengan pencarian atau filter saat ini.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. PROFIL EKSEKUTIF & JEJAK KARIER (TABBED) ===================== -->
+    <section id="tentang" class="py-20 lg:py-24 bg-ivory border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-2">01 / Identitas, Peran Sentral &amp; Jejak Karier</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Profil Eksekutif Ir. Ferdynand Marthing</h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed border-l-4 border-navy-900 pl-4 italic">
+            &ldquo;Pemimpin bisnis yang menghubungkan strategi, manusia, sistem, dan pelaksanaan untuk membangun organisasi yang bertanggung jawab dan berkelanjutan.&rdquo;
+          </p>
+        </div>
+
+        <!-- 4 Core Contribution Pillars -->
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-gold-400/80 hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-navy-900 mb-2">Kepemimpinan Visioner</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Memadukan arah strategis nasional, <em>industrial sovereignty</em>, pengembangan sektor produktif, dan kolaborasi lintas wilayah.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-gold-400/80 hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-navy-900 mb-2">Arsitektur Sistem</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Mengembangkan konsep <strong>Trinity Workspace Cloud</strong> untuk mengintegrasikan manajemen korporasi, SDM, investasi, dan operasi teknis.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-gold-400/80 hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-navy-900 mb-2">Pembangun Korporasi</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Merancang hubungan lintas fungsi: <em>finance, treasury, SCM, HSE</em>, logistik, pelayaran, energi, infrastruktur, dan pelatihan.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-gold-400/80 hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <i data-lucide="globe-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-navy-900 mb-2">Kolaborasi Internasional</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Mendorong penjajakan kerja sama G2G, kemitraan multi-benua, dan keterhubungan dengan forum strategis internasional.</p>
+          </div>
+        </div>
+
+        <!-- Bio Card + Interactive Tabbed Timeline / Portfolio -->
+        <div class="mt-12 grid lg:grid-cols-12 gap-8 items-start reveal">
+          <!-- Left Executive Bio Card with FM.png -->
+          <div class="lg:col-span-4 rounded-2xl bg-white border border-slate-200 p-6 flex flex-col items-center text-center shadow-sm">
+            <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-ivory shadow-md ring-2 ring-gold-500/80 mb-4 bg-navy-900 flex items-center justify-center shrink-0">
+              <img
+                src="FM.png"
+                alt="Ir. Ferdynand Marthing"
+                class="fm-portrait w-full h-full object-cover object-top"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="fm-monogram hidden font-serif font-bold text-gold-400 text-3xl tracking-wider">FM</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy-900">Ir. Ferdynand Marthing</h3>
+            <p class="text-sm text-gold-700 font-semibold mt-1">Founder &amp; President Director</p>
+            <p class="text-xs text-slate-500 mt-0.5">Eramarindo Corporation</p>
+
+            <div class="w-full h-px bg-slate-200 my-5"></div>
+            <div class="w-full text-left space-y-2.5 text-sm text-slate-600">
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 mt-0.5 shrink-0"></i>
+                <span>Arsitek utama <strong>Trinity Strategic Map</strong></span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 mt-0.5 shrink-0"></i>
+                <span>Pemegang kendali <em>Master Statement Eramarindo</em></span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 mt-0.5 shrink-0"></i>
+                <span>Prinsip: <em>One Gate &ndash; One Standard &ndash; One Command</em></span>
+              </div>
+            </div>
+
+            <div class="mt-6 w-full flex flex-col gap-2">
+              <button
+                type="button"
+                onclick="document.getElementById('globalFotoInput').click()"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-gold-300 hover:bg-navy-700 text-xs font-semibold transition-colors"
+              >
+                <i data-lucide="image-up" class="w-4 h-4"></i>
+                <span>Ganti / Muat Foto Profil</span>
+              </button>
+              <button
+                type="button"
+                id="resetFotoBtn"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-700 text-xs font-medium transition-colors"
+              >
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Kembalikan Default</span>
+              </button>
+              <p id="fotoStatus" class="text-[11px] text-slate-500 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Right Tabbed Panel -->
+          <div class="lg:col-span-8 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Tabs Header -->
+            <div class="flex flex-wrap border-b border-slate-200 bg-slate-50/80 p-2 gap-1.5" role="tablist">
+              <button data-tab="karier" class="profile-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-all">Rekam Jejak (2002&ndash;2026)</button>
+              <button data-tab="proyek" class="profile-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition-all">Portofolio Proyek</button>
+              <button data-tab="teknis" class="profile-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition-all">Oilfield &amp; Teknis</button>
+              <button data-tab="pendidikan" class="profile-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition-all">Pendidikan &amp; Pelatihan</button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="p-6 sm:p-8">
+              <!-- Tab 1: Rekam Jejak Kepemimpinan -->
+              <div id="tab-karier" class="profile-tab-panel space-y-6">
+                <div class="relative border-l-2 border-slate-200 pl-6 space-y-6">
+                  <div class="relative">
+                    <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-gold-500 ring-4 ring-white"></span>
+                    <div class="text-xs font-bold text-gold-700 uppercase tracking-wider">Sejak Okt 2019 (Resume 2021)</div>
+                    <div class="font-bold text-navy-900 mt-0.5">PT Nusa Inti Engineering Pratama &mdash; Project Director</div>
+                    <p class="text-sm text-slate-600 mt-1">Persiapan engineering dan EPCIC untuk fasilitas penyimpanan BBM dan terminal.</p>
+                  </div>
+                  <div class="relative">
+                    <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-navy-900 ring-4 ring-white"></span>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sejak Okt 2016 (Resume 2021)</div>
+                    <div class="font-bold text-navy-900 mt-0.5">PT Bangka Tengah Energi &mdash; President Director</div>
+                    <p class="text-sm text-slate-600 mt-1">Pengembangan dan rekayasa proyek energi terbarukan, PV terkoneksi jaringan, sistem hibrida, dan aplikasi tenaga surya.</p>
+                  </div>
+                  <div class="relative">
+                    <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-navy-900 ring-4 ring-white"></span>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sejak Okt 2011 (Resume 2021)</div>
+                    <div class="font-bold text-navy-900 mt-0.5">Canpac Energy Services &mdash; General Manager &amp; Business Development</div>
+                    <p class="text-sm text-slate-600 mt-1">Optimasi sumur terintegrasi, IOR/EOR, stimulasi, pembersihan lubang sumur, serta solusi permasalahan parafin.</p>
+                  </div>
+                  <div class="relative">
+                    <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-navy-900 ring-4 ring-white"></span>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sejak Okt 2008 (Resume 2021)</div>
+                    <div class="font-bold text-navy-900 mt-0.5">PT Eramarindo Anugerah Pratama &mdash; President Director</div>
+                    <p class="text-sm text-slate-600 mt-1">Persiapan investasi korporasi dan proyek, penyusunan konsep serta strategi bisnis, dan tanggung jawab <em>project/asset management</em>.</p>
+                  </div>
+                  <div class="relative">
+                    <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white"></span>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">2002 &ndash; 2018</div>
+                    <div class="font-bold text-navy-900 mt-0.5">Peran Teknis, Komersial &amp; Technical Advisory</div>
+                    <p class="text-sm text-slate-600 mt-1">Penugasan manajemen proyek, konsultasi, dan penasihat teknis lintas perusahaan di sektor industri, energi, dan infrastruktur.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: Portofolio Proyek Strategis -->
+              <div id="tab-proyek" class="profile-tab-panel hidden grid sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-gold-700 uppercase mb-1">Kawasan Ekonomi Khusus</div>
+                  <h4 class="font-bold text-navy-900 mb-1.5">KEK &amp; SBM Modern Smart City &ndash; Bekasi Utara</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">Persiapan <em>project &amp; asset management</em> (5.000 ha per resume 2021), mencakup Basic Engineering Design, PEP, PQP, ITP, CEP, AMDAL, dan pemantauan IT.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-gold-700 uppercase mb-1">Ekonomi Biru &amp; Kelautan</div>
+                  <h4 class="font-bold text-navy-900 mb-1.5">Industri Perikanan Terpadu (26 Wilayah)</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">Konsep bisnis terintegrasi hulu-hilir (SBLN &amp; MCSU Holding): kapal penangkap, pengolahan tuna, pabrik es, galangan kapal, dan barge pendingin.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-gold-700 uppercase mb-1">EPCIC &amp; Energi</div>
+                  <h4 class="font-bold text-navy-900 mb-1.5">Terminal BBM &amp; Tangki API 650 (10.000 KL)</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">Persiapan engineering perpipaan, MEP, fabrikasi tangki, dan jetty di lokasi antara lain Sape, Sekotong Tengah, Poigar, Mariri Baru, dan Morowali.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-gold-700 uppercase mb-1">Energi Terbarukan</div>
+                  <h4 class="font-bold text-navy-900 mb-1.5">Solar PV &amp; Sistem Hibrida Off-Grid</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">Desain, engineering, dan persiapan proyek solar PV terkoneksi jaringan, sistem hibrida surya-angin-diesel, dan konsep PV smart grid.</p>
+                </div>
+              </div>
+
+              <!-- Tab 3: Oilfield Services & Teknis -->
+              <div id="tab-teknis" class="profile-tab-panel hidden space-y-4">
+                <p class="text-sm text-slate-600">
+                  Lingkup pengalaman historis pada lingkungan operasi yang terkait dengan Chevron Pacific Indonesia, Pertamina, Pertamina Hulu Mahakam, dan Oiltanking Karimun:
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-navy-900 mb-1.5">Sistem Sumur &amp; Produksi</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Beam gas compressor, hydraulic pumping unit, artificial lift, radial jetting, stimulation, sonolog &amp; dynamometer online, serta konsep IOR/EOR.</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-navy-900 mb-1.5">Integritas Pipeline &amp; Aset</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Pembersihan pipa, intelligent pigging, inspeksi korosi, hydrotesting, tank cleaning, pemulihan sludge oil, dan pemeliharaan fasilitas.</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-navy-900 mb-1.5">Layanan Lingkungan &amp; Well Testing</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Pengolahan tanah terkontaminasi (COCS), drilling cuttings, disposal well, offshore well testing, flowback handling, dan proving/metering.</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-navy-900 mb-1.5">HSE, Mutu &amp; SCADA</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Job Safety Analysis (JSA), penilaian risiko, sistem HSE kontraktor, inspeksi peralatan, dan akuisisi data pemantauan berbasis SCADA.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 4: Pendidikan & Pelatihan -->
+              <div id="tab-pendidikan" class="profile-tab-panel hidden space-y-5">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-center gap-2 text-navy-900 font-semibold text-sm mb-1.5">
+                      <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-600"></i>
+                      Pendidikan Formal
+                    </div>
+                    <div class="font-bold text-navy-900">Universitas Trisakti, Jakarta</div>
+                    <div class="text-xs text-slate-600">Teknik Perminyakan (Petroleum Engineering)</div>
+                    <div class="text-xs text-slate-500 mt-1">Periode tercatat: 1995 &ndash; 2002</div>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-center gap-2 text-navy-900 font-semibold text-sm mb-1.5">
+                      <i data-lucide="users" class="w-4 h-4 text-gold-600"></i>
+                      Afiliasi Profesional
+                    </div>
+                    <ul class="space-y-1 text-xs text-slate-600">
+                      <li><strong>IATMI:</strong> Ikatan Ahli Teknik Minyak Indonesia</li>
+                      <li><strong>SPE:</strong> Society of Petroleum Engineers (1999&ndash;2001)</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900/5 text-navy-900 border border-navy-900/10 text-xs font-medium">IADC WellCap &ndash; Supervisory Drilling (2001)</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900/5 text-navy-900 border border-navy-900/10 text-xs font-medium">Advanced Fire Fighting &ndash; STIP Jakarta (2002&ndash;2003)</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900/5 text-navy-900 border border-navy-900/10 text-xs font-medium">Coating Inspector Level 1 (2008)</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900/5 text-navy-900 border border-navy-900/10 text-xs font-medium">AK3U &ndash; DISNAKERTRANS Jakarta (2009)</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900/5 text-navy-900 border border-navy-900/10 text-xs font-medium">Behavior-Based Safety (2009)</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900/5 text-navy-900 border border-navy-900/10 text-xs font-medium">Incident Injury Free Training (2014)</span>
+                </div>
+              </div>
+
+              <!-- Historical Editorial Status Note -->
+              <div class="mt-6 p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2.5 leading-relaxed">
+                <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+                <span>
+                  <strong>Catatan Transparansi Editorial:</strong> Informasi riwayat jabatan, proyek, pelatihan, dan sertifikasi diringkas dari catatan historis <em>Resume November 2021</em> sebagai ruang lingkup persiapan, konsultasi, atau manajemen. Sertifikat bermasa berlaku terbatas tidak dinyatakan aktif secara otomatis, dan nilai proyek rahasia tidak dipublikasikan.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. 9 PILAR TATA KELOLA ERAMARINDO ===================== -->
+    <section id="governance" class="py-20 lg:py-24 bg-white border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-2">02 / Kerangka Governance &amp; Sistem Digital</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">9 Pilar Tata Kelola Eramarindo</h2>
+          <p class="mt-3 text-slate-600">
+            Menghubungkan arah strategis, struktur kewenangan, pengendalian keuangan dan investasi, manajemen risiko, pelaksanaan operasional, serta pemantauan kinerja dengan doktrin <strong>One Gate &ndash; One Standard &ndash; One Command</strong>.
+          </p>
+        </div>
+
+        <!-- 3x3 Grid -->
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 01</div>
+            <h3 class="font-bold text-navy-900 mb-2">Strategic Direction</h3>
+            <p class="text-sm text-slate-600">Visi, tujuan, prioritas korporasi, master statement, strategi investasi, dan mekanisme persetujuan.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 02</div>
+            <h3 class="font-bold text-navy-900 mb-2">Organization &amp; Authority</h3>
+            <p class="text-sm text-slate-600">Struktur organisasi, peran, job description, delegasi kewenangan, dan batas keputusan.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 03</div>
+            <h3 class="font-bold text-navy-900 mb-2">Finance &amp; Treasury</h3>
+            <p class="text-sm text-slate-600">Perencanaan anggaran, arus kas, pencatatan, otorisasi, rekonsiliasi, dan kontrol keuangan.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 04</div>
+            <h3 class="font-bold text-navy-900 mb-2">Investment &amp; Collateral</h3>
+            <p class="text-sm text-slate-600">Uji kelayakan, persetujuan investasi, dokumentasi komitmen, pengendalian agunan, dan pemantauan kewajiban.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 05</div>
+            <h3 class="font-bold text-navy-900 mb-2">Risk, Legal &amp; Compliance</h3>
+            <p class="text-sm text-slate-600">Register risiko, kepatuhan hukum, pengelolaan kontrak, kontrol internal, dan tindak lanjut temuan.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 06</div>
+            <h3 class="font-bold text-navy-900 mb-2">Operations, SCM &amp; HSE</h3>
+            <p class="text-sm text-slate-600">Pengadaan, vendor, logistik, pelayaran, mutu, keselamatan, lingkungan, serta kontrol pelaksanaan proyek.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 07</div>
+            <h3 class="font-bold text-navy-900 mb-2">Human Capital</h3>
+            <p class="text-sm text-slate-600">Perencanaan tenaga kerja, rekrutmen, kompetensi, pembelajaran, KPI, budaya, dan evaluasi kinerja.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 08</div>
+            <h3 class="font-bold text-navy-900 mb-2">Digital &amp; Data Governance</h3>
+            <p class="text-sm text-slate-600">Akses berbasis peran, keamanan informasi, kualitas data, jejak audit, dan penggunaan AI bertanggung jawab.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-900 transition-colors">
+            <div class="text-xs font-bold text-gold-600 mb-1.5">PILAR 09</div>
+            <h3 class="font-bold text-navy-900 mb-2">PMO &amp; Performance</h3>
+            <p class="text-sm text-slate-600">Milestone, indikator kinerja, pelaporan berkala, dashboard, eskalasi, dan evaluasi hasil.</p>
+          </div>
+        </div>
+
+        <!-- Trinity Workspace Cloud Overview -->
+        <div class="mt-10 rounded-2xl bg-navy-900 text-white p-7 sm:p-9 relative overflow-hidden reveal">
+          <div class="absolute inset-0 bg-grid-navy opacity-40 pointer-events-none"></div>
+          <div class="relative z-10 grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5">
+              <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-1.5">Ekosistem Digital Korporasi</div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Trinity Workspace Cloud</h3>
+            </div>
+            <div class="lg:col-span-7 flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-gold-400/30 text-xs font-semibold text-gold-200">SCORM LMS</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-gold-400/30 text-xs font-semibold text-gold-200">Dashboard Harian</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-gold-400/30 text-xs font-semibold text-gold-200">Jobdesc Tracker</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-gold-400/30 text-xs font-semibold text-gold-200">Talent Alignment</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-gold-400/30 text-xs font-semibold text-gold-200">AI Tracking Module</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. KATALOG E-BOOK & PUBLIKASI ===================== -->
+    <section id="buku" class="py-20 lg:py-24 bg-ivory border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-2">03 / Penulis &amp; Dokumentasi Pemikiran</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Katalog E-Book &amp; Publikasi</h2>
+          <p class="mt-3 text-slate-600">
+            Karya tulis reflektif dan strategis untuk mendokumentasikan pembelajaran, nilai, dan perjalanan pemikiran.
+          </p>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-3 gap-8 reveal">
+          <!-- Book 1 -->
+          <div class="book-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col shadow-sm">
+            <div class="book-cover aspect-[3/4] rounded-xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 p-6 flex flex-col justify-between text-white border border-gold-400/30 relative overflow-hidden mb-6">
+              <div class="absolute inset-0 bg-grid-navy opacity-40"></div>
+              <div class="relative z-10 flex justify-between items-center text-[10px] tracking-[0.2em] text-gold-400 uppercase font-semibold">
+                <span>Refleksi &amp; Strategi</span>
+                <span>FM</span>
+              </div>
+              <div class="relative z-10 my-auto">
+                <div class="w-10 h-0.5 bg-gold-400 mb-4"></div>
+                <h3 class="font-serif text-2xl font-bold leading-tight text-white">IDENTITAS<br />TANPA<br /><span class="text-gold-400">BUAH</span></h3>
+              </div>
+              <div class="relative z-10 text-xs text-slate-300 font-medium border-t border-white/15 pt-3">Ir. Ferdynand Marthing</div>
+            </div>
+            <span class="self-start px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold mb-3">Proyek Naskah &amp; Visual</span>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">Keselarasan antara identitas, karakter, tindakan, dan buah nyata dalam kehidupan maupun kepemimpinan.</p>
+            <button onclick="openBookModal('identitas')" class="mt-5 w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-700 transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i>
+              <span>Pratinjau / Sinopsis</span>
+            </button>
+          </div>
+
+          <!-- Book 2 -->
+          <div class="book-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col shadow-sm">
+            <div class="book-cover aspect-[3/4] rounded-xl bg-gradient-to-br from-slate-900 via-navy-900 to-amber-950 p-6 flex flex-col justify-between text-white border border-gold-400/40 relative overflow-hidden mb-6">
+              <div class="absolute top-6 right-6 text-gold-400/80"><i data-lucide="star" class="w-8 h-8"></i></div>
+              <div class="relative z-10 flex justify-between items-center text-[10px] tracking-[0.2em] text-gold-300 uppercase font-semibold">
+                <span>Reflektif &amp; Spiritual</span>
+                <span>FM</span>
+              </div>
+              <div class="relative z-10 my-auto">
+                <div class="w-10 h-0.5 bg-gold-400 mb-4"></div>
+                <h3 class="font-serif text-3xl font-bold leading-tight text-white">ORANG<br /><span class="gold-gradient-text">MAJUS</span></h3>
+              </div>
+              <div class="relative z-10 text-xs text-slate-300 font-medium border-t border-white/15 pt-3">Ir. Ferdynand Marthing</div>
+            </div>
+            <span class="self-start px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold mb-3">Model Publikasi Digital</span>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">Karya reflektif spiritual bertema Orang Majus dengan konsep pratinjau gratis 3&ndash;5 halaman.</p>
+            <button onclick="openBookModal('majus')" class="mt-5 w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-700 transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i>
+              <span>Pratinjau / Sinopsis</span>
+            </button>
+          </div>
+
+          <!-- Book 3 -->
+          <div class="book-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col shadow-sm">
+            <div class="book-cover aspect-[3/4] rounded-xl bg-gradient-to-br from-navy-800 via-navy-900 to-slate-950 p-6 flex flex-col justify-between text-white border border-gold-400/30 relative overflow-hidden mb-6">
+              <div class="absolute inset-0 bg-grid-navy opacity-50"></div>
+              <div class="relative z-10 flex justify-between items-center text-[10px] tracking-[0.2em] text-gold-400 uppercase font-semibold">
+                <span>Dokumentasi 2026</span>
+                <span>FM</span>
+              </div>
+              <div class="relative z-10 my-auto">
+                <div class="w-10 h-0.5 bg-gold-400 mb-4"></div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-white">PERJALANAN INI<br /><span class="text-gold-400 text-lg font-medium">Satu Tahun Bersama ChatGPT</span></h3>
+              </div>
+              <div class="relative z-10 text-xs text-slate-300 font-medium border-t border-white/15 pt-3">Ir. Ferdynand Marthing</div>
+            </div>
+            <span class="self-start px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold mb-3">Proyek E-Book 2026</span>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">Dokumentasi perjalanan pemikiran, gagasan, dan pembelajaran kolaboratif selama satu tahun sepanjang 2026.</p>
+            <button onclick="openBookModal('perjalanan')" class="mt-5 w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-700 transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i>
+              <span>Pratinjau / Sinopsis</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. RUANG KONTAK, KOLABORASI & BERLANGGANAN ===================== -->
+    <section id="kontak" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start reveal">
+          <!-- Left: Official Public Channel Guidelines -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-2">04 / Dialog &amp; Kolaborasi</div>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Hubungi &amp; Berlangganan</h2>
+              <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                Gunakan kanal publik ini untuk undangan pembicara, diskusi strategis, tanggapan karya tulis, atau berlangganan pembaruan artikel terbaru.
+              </p>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                <i data-lucide="mail" class="w-5 h-5 text-gold-600 mt-0.5 shrink-0"></i>
+                <div>
+                  <div class="font-bold text-navy-900">Kanal Komunikasi Publik</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Sesuai kebijakan privasi, alamat email &amp; nomor pribadi tidak ditampilkan secara terbuka. Gunakan formulir di samping untuk korespondensi resmi.</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                <i data-lucide="shield-check" class="w-5 h-5 text-gold-600 mt-0.5 shrink-0"></i>
+                <div>
+                  <div class="font-bold text-navy-900">Standar Editorial Blog</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Akurat &bull; Transparan &bull; Aman &bull; Konsisten</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Collaboration & Newsletter Form -->
+          <div class="lg:col-span-7 bg-ivory rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <h3 class="font-serif text-xl font-bold text-navy-900 mb-5">Pesan Kolaborasi &amp; Newsletter</h3>
+            <form id="contact-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+                  <input id="name" type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition" />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Alamat Email</label>
+                  <input id="email" type="email" required placeholder="nama@domain.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition" />
+                </div>
+              </div>
+              <div>
+                <label for="topic" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Keperluan</label>
+                <select id="topic" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition">
+                  <option value="kolaborasi">Diskusi Strategis &amp; Kolaborasi</option>
+                  <option value="pembicara">Undangan Pembicara / Forum</option>
+                  <option value="ebook">Informasi Katalog E-Book</option>
+                  <option value="newsletter">Berlangganan Artikel Baru</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Pesan</label>
+                <textarea id="message" rows="3" required placeholder="Tuliskan pesan singkat Anda..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition resize-none"></textarea>
+              </div>
+              <label class="flex items-center gap-2.5 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="subscribe-check" class="rounded border-slate-300 text-navy-900 focus:ring-gold-400" />
+                <span>Sertakan saya dalam daftar pemberitahuan artikel terbaru FerdyFM1977.</span>
+              </label>
+              <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-700 transition-all shadow-md inline-flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                <span>Kirim Pesan</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 9. FOOTER ===================== -->
+  <footer class="bg-navy-950 text-slate-400 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <!-- Executive Signature Card -->
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-gold-400/70 bg-navy-900 flex items-center justify-center shrink-0">
+            <img
+              src="FM.png"
+              alt="Ir. Ferdynand Marthing"
+              class="fm-portrait w-full h-full object-cover object-top"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="fm-monogram hidden font-serif font-bold text-gold-400 text-sm tracking-wider">FM</span>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-white text-lg">FerdyFM1977 &mdash; Ir. Ferdynand Marthing</div>
+            <div class="text-xs text-gold-400/90 font-medium tracking-wider uppercase">One Gate &ndash; One Standard &ndash; One Command</div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap gap-5 text-xs font-medium text-slate-300">
+          <a href="#beranda" class="hover:text-gold-400 transition-colors">Beranda</a>
+          <a href="#artikel" class="hover:text-gold-400 transition-colors">Artikel</a>
+          <a href="#tentang" class="hover:text-gold-400 transition-colors">Profil</a>
+          <a href="#governance" class="hover:text-gold-400 transition-colors">Tata Kelola</a>
+          <a href="#buku" class="hover:text-gold-400 transition-colors">E-Book</a>
+          <a href="#kontak" class="hover:text-gold-400 transition-colors">Kontak</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+        <p class="text-slate-500 max-w-2xl leading-relaxed">
+          <strong class="text-slate-300">Pernyataan Independensi:</strong> Pandangan pribadi Ir. Ferdynand Marthing, bukan pernyataan resmi perusahaan kecuali dinyatakan demikian. &copy; 2026 FerdyFM1977.
+        </p>
+        <div class="text-gold-400/90 font-semibold tracking-[0.16em] uppercase shrink-0">
+          Commitment &bull; Excellent &bull; Trusted
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== UPGRADED FULL ARTICLE READER MODAL ===================== -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+    <div id="reader-container" class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden transition-colors duration-300">
+      <!-- Reader Toolbar -->
+      <div class="px-5 sm:px-7 py-4 bg-navy-900 text-white flex flex-wrap items-center justify-between gap-3 border-b border-gold-400/30">
+        <div class="min-w-0">
+          <div id="art-modal-cat" class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400"></div>
+          <div id="art-modal-meta" class="text-xs text-slate-300 truncate"></div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <!-- Font Size Controls -->
+          <div class="inline-flex items-center rounded-lg bg-white/10 p-0.5 mr-1">
+            <button type="button" onclick="setReaderFontSize('sm')" class="px-2 py-1 text-xs font-bold hover:bg-white/15 rounded" title="Ukuran Huruf Kecil">A-</button>
+            <button type="button" onclick="setReaderFontSize('base')" class="px-2 py-1 text-xs font-bold hover:bg-white/15 rounded" title="Ukuran Huruf Normal">A</button>
+            <button type="button" onclick="setReaderFontSize('lg')" class="px-2 py-1 text-xs font-bold hover:bg-white/15 rounded" title="Ukuran Huruf Besar">A+</button>
+          </div>
+          <!-- Dark/Light Reading Mode -->
+          <button type="button" id="reader-theme-btn" onclick="toggleReaderTheme()" title="Mode Baca Gelap/Terang" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+            <i data-lucide="moon" class="w-4 h-4 text-gold-300"></i>
+          </button>
+          <!-- Bookmark inside Reader -->
+          <button type="button" id="reader-bookmark-btn" onclick="toggleCurrentReaderBookmark()" title="Simpan Artikel" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+            <i data-lucide="bookmark" class="w-4 h-4 text-gold-300"></i>
+          </button>
+          <!-- Copy Link -->
+          <button type="button" onclick="copyArticleLink()" title="Salin Tautan Artikel" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+            <i data-lucide="link" class="w-4 h-4 text-gold-300"></i>
+          </button>
+          <!-- Close -->
+          <button type="button" onclick="closeArticleModal()" aria-label="Tutup Artikel" class="p-2 rounded-lg hover:bg-white/15 transition-colors ml-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reader Body -->
+      <div class="p-6 sm:p-10 overflow-y-auto flex-1">
+        <h3 id="art-modal-title" class="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-6"></h3>
+        <div id="art-modal-body" class="reader-prose font-editorial text-base text-slate-700 leading-relaxed space-y-5"></div>
+      </div>
+
+      <div class="reader-footer px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
+        <span class="text-xs text-slate-500">Pandangan pribadi &bull; FerdyFM1977</span>
+        <button type="button" onclick="closeArticleModal()" class="px-5 py-2 rounded-lg bg-navy-900 text-white text-xs sm:text-sm font-semibold hover:bg-navy-700 transition-colors">
+          Selesai Membaca
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== E-BOOK SYNOPSIS MODAL ===================== -->
+  <div id="book-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button type="button" onclick="closeBookModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-navy-900 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold mb-3"></div>
+      <h3 id="modal-title" class="font-serif text-2xl font-bold text-navy-900 mb-1"></h3>
+      <div class="text-xs text-slate-500 font-medium mb-4">Penulis: Ir. Ferdynand Marthing</div>
+      <p id="modal-synopsis" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 mb-6 flex items-start gap-2">
+        <i data-lucide="info" class="w-4 h-4 text-navy-700 shrink-0 mt-0.5"></i>
+        <span id="modal-note"></span>
+      </div>
+      <button type="button" onclick="closeBookModal()" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-700 transition-colors">
+        Tutup Pratinjau
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-xl border border-gold-400/50 flex items-center gap-3 text-sm">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 shrink-0"></i>
+    <span id="toast-message">Berhasil.</span>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    lucide.createIcons();
+
+    /* -------------------- Toast Helper -------------------- */
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimer;
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    /* -------------------- Reading Progress Bar -------------------- */
+    const progressBar = document.getElementById('reading-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    });
+
+    /* -------------------- Portrait Photo Manager (FM.png + localStorage) -------------------- */
+    const FOTO_KEY = 'ferdyfm_portrait_base64';
+    const globalFotoInput = document.getElementById('globalFotoInput');
+    const resetFotoBtn = document.getElementById('resetFotoBtn');
+    const fotoStatus = document.getElementById('fotoStatus');
+
+    function applyPortrait(dataUrl) {
+      document.querySelectorAll('.fm-portrait').forEach(img => {
+        if (dataUrl) {
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+        } else {
+          img.src = 'FM.png';
+          img.classList.remove('hidden');
+        }
+      });
+      document.querySelectorAll('.fm-monogram').forEach(el => {
+        if (dataUrl) el.classList.add('hidden');
+      });
+    }
+
+    if (globalFotoInput) {
+      globalFotoInput.addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Harap pilih file gambar (JPG, PNG, WebP).');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.85);
+            try {
+              localStorage.setItem(FOTO_KEY, compressed);
+              applyPortrait(compressed);
+              if (fotoStatus) fotoStatus.textContent = 'Foto tersimpan di browser Anda.';
+              showToast('Foto profil berhasil dimuat dan diterapkan ke seluruh halaman.');
+            } catch (err) {
+              showToast('Ukuran foto melebihi kapasitas penyimpanan lokal.');
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (resetFotoBtn) {
+      resetFotoBtn.addEventListener('click', () => {
+        localStorage.removeItem(FOTO_KEY);
+        if (globalFotoInput) globalFotoInput.value = '';
+        applyPortrait(null);
+        if (fotoStatus) fotoStatus.textContent = 'Foto dikembalikan ke default (FM.png).';
+        showToast('Foto profil dikembalikan ke default.');
+      });
+    }
+
+    try {
+      const savedPortrait = localStorage.getItem(FOTO_KEY);
+      if (savedPortrait) {
+        applyPortrait(savedPortrait);
+        if (fotoStatus) fotoStatus.textContent = 'Foto kustom dimuat otomatis.';
+      }
+    } catch (e) {}
+
+    /* -------------------- Mobile Menu -------------------- */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(l => {
+      l.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    /* -------------------- Quote Carousel -------------------- */
+    const quotes = [
+      { text: 'Iman adalah jembatan dari yang tak terlihat menuju yang diyakini.', tag: 'Landasan Batin' },
+      { text: 'Bara di kepala adalah amanah, bukan beban untuk dihindari.', tag: 'Tanggung Jawab Strategis' },
+      { text: 'Lebih baik 10 orang yang setia daripada 100 yang tak paham arah.', tag: 'Keselarasan Tim Inti' },
+      { text: 'Tidak diukur dari suara luar, tapi dari standar internal yang kita tetapkan.', tag: 'Disiplin & Integritas' },
+      { text: 'Lakukan yang bisa kamu katakan dan katakan yang bisa kamu lakukan.', tag: 'Komitmen & Eksekusi' }
+    ];
+    let quoteIdx = 0;
+    const quoteTextEl = document.getElementById('quote-text');
+    const quoteAuthorEl = document.getElementById('quote-author');
+    const quoteDotsEl = document.getElementById('quote-dots');
+
+    function renderQuoteDots() {
+      quoteDotsEl.innerHTML = quotes.map((_, i) => `
+        <button type="button" aria-label="Kutipan ${i + 1}" onclick="goToQuote(${i})" class="h-2 rounded-full transition-all ${i === quoteIdx ? 'w-7 bg-gold-500' : 'w-2 bg-slate-300 hover:bg-slate-400'}"></button>
+      `).join('');
+    }
+    function goToQuote(i) {
+      quoteIdx = (i + quotes.length) % quotes.length;
+      quoteTextEl.style.opacity = 0;
+      setTimeout(() => {
+        quoteTextEl.innerHTML = `&ldquo;${quotes[quoteIdx].text}&rdquo;`;
+        quoteAuthorEl.textContent = `${quotes[quoteIdx].tag} • Ir. Ferdynand Marthing`;
+        quoteTextEl.style.opacity = 1;
+        renderQuoteDots();
+      }, 220);
+    }
+    document.getElementById('quote-prev').addEventListener('click', () => goToQuote(quoteIdx - 1));
+    document.getElementById('quote-next').addEventListener('click', () => goToQuote(quoteIdx + 1));
+    renderQuoteDots();
+    setInterval(() => goToQuote(quoteIdx + 1), 6500);
+
+    /* -------------------- Editorial Blog Articles + Bookmarks -------------------- */
+    const BOOKMARKS_KEY = 'ferdyfm_bookmarks';
+    let bookmarkedIds = [];
+    try {
+      bookmarkedIds = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+    } catch (e) { bookmarkedIds = []; }
+
+    const articlesData = [
+      {
+        id: 'art-1',
+        category: 'Strategi & Manajemen',
+        title: 'Trinity Strategic Map: Menyatukan Arah, Manusia, dan Sistem',
+        date: '16 Desember 2026',
+        readTime: '6 menit baca',
+        icon: 'layers',
+        excerpt: 'Mengapa strategi besar kerap terhenti di ruang rapat, dan bagaimana arsitektur sistem mengubah visi menjadi eksekusi harian yang terukur.',
+        body: [
+          'Banyak organisasi memiliki visi yang menginspirasi, tetapi gagal mewujudkannya bukan karena arahnya keliru, melainkan karena tidak adanya jembatan operasional antara perumusan strategi dan disiplin pelaksanaan.',
+          'Melalui Trinity Strategic Map, setiap fungsi korporasi—mulai dari arah strategis, keuangan, sumber daya manusia, rantai pasok, hingga operasi teknis—dipetakan sebagai satu ekosistem yang saling terhubung.',
+          'Ketika setiap unit memahami posisinya, tanggung jawabnya, serta indikator keberhasilannya, kecepatan pengambilan keputusan meningkat secara nyata tanpa mengorbankan ketelitian dan akuntabilitas.'
+        ]
+      },
+      {
+        id: 'art-2',
+        category: 'Tata Kelola & Risiko',
+        title: 'Doktrin One Gate – One Standard – One Command dalam Korporasi Modern',
+        date: '11 Desember 2026',
+        readTime: '7 menit baca',
+        icon: 'shield-check',
+        excerpt: 'Tiga prinsip payung untuk menutup celah informasi yang terpecah, standar proses yang ganda, serta kaburnya akuntabilitas eksekusi.',
+        body: [
+          'Tata kelola bukanlah beban birokrasi, melainkan sistem perlindungan jangka panjang bagi organisasi dan seluruh pemangku kepentingannya.',
+          'Satu pintu (One Gate) menjaga kejernihan arus keputusan dan informasi; satu standar (One Standard) memastikan konsistensi mutu serta kepatuhan lintas unit; satu komando (One Command) memperjelas siapa yang bertanggung jawab penuh atas hasil.',
+          'Dipadukan dengan 9 pilar tata kelola Eramarindo, doktrin ini menciptakan jejak audit yang transparan dan fondasi pertumbuhan yang sehat.'
+        ]
+      },
+      {
+        id: 'art-3',
+        category: 'Bisnis & Investasi',
+        title: 'Ketahanan Energi, Pangan, dan Blue Economy untuk Masa Depan Indonesia',
+        date: '04 Desember 2026',
+        readTime: '6 menit baca',
+        icon: 'waves',
+        excerpt: 'Melihat keterkaitan strategis antara kedaulatan energi, rantai nilai pangan, serta pemanfaatan ekonomi kelautan berbasis data.',
+        body: [
+          'Ketahanan nasional tidak dapat dibangun secara terpisah-pisah. Sektor energi, pangan, logistik, pelayaran, dan kelautan saling menopang dalam satu rantai nilai produktif.',
+          'Konsep Blue Economy 2028–2045 dan gagasan OceanSight™ Dashboard menggambarkan pentingnya integrasi informasi untuk mengelola sumber daya maritim secara bertanggung jawab.',
+          'Investasi yang baik selalu dimulai dari uji kelayakan yang disiplin, tata kelola yang bersih, dan horizon manfaat lintas generasi.'
+        ]
+      },
+      {
+        id: 'art-4',
+        category: 'Teknologi & AI',
+        title: 'Transformasi Digital & AI Tracking di Lingkungan Kerja Korporasi',
+        date: '27 November 2026',
+        readTime: '5 menit baca',
+        icon: 'cpu',
+        excerpt: 'Menghubungkan SCORM LMS, dashboard harian, Jobdesc Tracker, dan modul AI secara etis sebagai mitra pengambilan keputusan manusia.',
+        body: [
+          'Digitalisasi sejati tidak berhenti pada pemindahan dokumen ke layar komputer. Nilainya hadir ketika data operasional, kompetensi SDM, dan kinerja harian saling terhubung secara real-time.',
+          'Dalam ekosistem Trinity Workspace, teknologi AI digunakan untuk membantu memetakan pola, mempercepat evaluasi, dan memberi peringatan dini—sementara keputusan akhir tetap berada pada pertimbangan etis dan tanggung jawab pemimpin.'
+        ]
+      },
+      {
+        id: 'art-5',
+        category: 'Leadership & Filosofi',
+        title: 'Integritas dalam Eksekusi: Standar Internal di Atas Suara Luar',
+        date: '18 November 2026',
+        readTime: '5 menit baca',
+        icon: 'compass',
+        excerpt: 'Lakukan yang bisa kamu katakan dan katakan yang bisa kamu lakukan—pondasi kepercayaan dalam membangun tim inti yang setia.',
+        body: [
+          'Kepercayaan tidak lahir dalam semalam. Ia dibangun melalui keselarasan antara perkataan dan tindakan, terutama saat tidak ada sorotan kamera atau tepuk tangan dari luar.',
+          'Lebih baik memiliki 10 orang yang setia dan memahami arah daripada 100 orang yang berjalan tanpa kesatuan tujuan. Di situlah kepemimpinan berbasis kepercayaan menemukan kekuatan sejatinya.'
+        ]
+      },
+      {
+        id: 'art-6',
+        category: 'Catatan Pribadi',
+        title: 'Refleksi Perjalanan 2026: Bara di Kepala sebagai Amanah',
+        date: '09 November 2026',
+        readTime: '4 menit baca',
+        icon: 'sparkles',
+        excerpt: 'Catatan personal sepanjang 2026 tentang iman, disiplin belajar, dan keberanian menjaga prinsip di tengah perubahan zaman.',
+        body: [
+          'Setiap tahun membawa pelajarannya sendiri. Sepanjang 2026, proses mendokumentasikan gagasan—termasuk melalui proyek e-book Perjalanan Ini—mengingatkan saya bahwa pemikiran yang ditulis akan bertahan jauh melampaui momen.',
+          'Ketika beban pikiran untuk memperbaiki keadaan diterima sebagai amanah, ia berubah menjadi bahan bakar untuk terus berkarya, membangun manusia, dan meninggalkan warisan yang bermakna.'
+        ]
+      }
+    ];
+
+    let activeArticleCategory = 'semua';
+    let showBookmarksOnly = false;
+    let currentReaderArticleId = null;
+
+    const articlesGrid = document.getElementById('articles-grid');
+    const articlesEmpty = document.getElementById('articles-empty');
+    const articleSearch = document.getElementById('article-search');
+    const bookmarkCountEl = document.getElementById('bookmark-count');
+    const bookmarkFilterBtn = document.getElementById('bookmark-filter-btn');
+
+    function updateBookmarkUI() {
+      bookmarkCountEl.textContent = bookmarkedIds.length;
+      if (showBookmarksOnly) {
+        bookmarkFilterBtn.classList.add('bg-navy-900', 'text-gold-300', 'border-navy-900');
+        bookmarkFilterBtn.classList.remove('bg-gold-500/10', 'text-navy-900', 'border-gold-500/50');
+      } else {
+        bookmarkFilterBtn.classList.remove('bg-navy-900', 'text-gold-300', 'border-navy-900');
+        bookmarkFilterBtn.classList.add('bg-gold-500/10', 'text-navy-900', 'border-gold-500/50');
+      }
+    }
+
+    function toggleBookmark(id, evt) {
+      if (evt) evt.stopPropagation();
+      const idx = bookmarkedIds.indexOf(id);
+      if (idx === -1) {
+        bookmarkedIds.push(id);
+        showToast('Artikel disimpan ke daftar Bookmark.');
+      } else {
+        bookmarkedIds.splice(idx, 1);
+        showToast('Artikel dihapus dari Bookmark.');
+      }
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarkedIds));
+      updateBookmarkUI();
+      renderArticles();
+      updateReaderBookmarkIcon();
+    }
+
+    function renderArticles() {
+      const q = (articleSearch.value || '').trim().toLowerCase();
+      const filtered = articlesData.filter(a => {
+        const matchCat = activeArticleCategory === 'semua' || a.category === activeArticleCategory;
+        const matchBm = !showBookmarksOnly || bookmarkedIds.includes(a.id);
+        const matchQ = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+        return matchCat && matchBm && matchQ;
+      });
+
+      if (!filtered.length) {
+        articlesGrid.innerHTML = '';
+        articlesEmpty.classList.remove('hidden');
+        return;
+      }
+
+      articlesEmpty.classList.add('hidden');
+      articlesGrid.innerHTML = filtered.map(a => {
+        const isSaved = bookmarkedIds.includes(a.id);
+        return `
+          <article class="bg-ivory rounded-2xl border border-slate-200 p-6 flex flex-col hover:bg-white hover:border-gold-400/80 hover:shadow-md transition-all group">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-navy-900/5 text-navy-900 text-[11px] font-semibold tracking-wide">${a.category}</span>
+              <button type="button" onclick="toggleBookmark('${a.id}', event)" aria-label="Simpan Artikel" class="p-2 rounded-lg transition-colors ${isSaved ? 'bg-gold-500/20 text-gold-700' : 'bg-slate-100 text-slate-400 hover:text-navy-900'}">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-gold-500 text-gold-600' : ''}"></i>
+              </button>
+            </div>
+            <h3 onclick="openArticleModal('${a.id}')" class="cursor-pointer font-serif text-lg font-bold text-navy-900 leading-snug mb-2 group-hover:text-navy-700 transition-colors">${a.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">${a.excerpt}</p>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+              <span>${a.readTime} &bull; ${a.date}</span>
+              <button type="button" onclick="openArticleModal('${a.id}')" class="font-semibold text-gold-700 hover:text-navy-900 inline-flex items-center gap-1 transition-colors">
+                Baca <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.article-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeArticleCategory = btn.dataset.cat;
+        document.querySelectorAll('.article-filter-btn').forEach(b => {
+          b.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        renderArticles();
+      });
+    });
+
+    bookmarkFilterBtn.addEventListener('click', () => {
+      showBookmarksOnly = !showBookmarksOnly;
+      updateBookmarkUI();
+      renderArticles();
+    });
+
+    articleSearch.addEventListener('input', renderArticles);
+    updateBookmarkUI();
+    renderArticles();
+
+    /* -------------------- Upgraded Full Reader Modal -------------------- */
+    const articleModal = document.getElementById('article-modal');
+    const readerContainer = document.getElementById('reader-container');
+    const readerBody = document.getElementById('art-modal-body');
+
+    function updateReaderBookmarkIcon() {
+      const btn = document.getElementById('reader-bookmark-btn');
+      if (!btn || !currentReaderArticleId) return;
+      const saved = bookmarkedIds.includes(currentReaderArticleId);
+      btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-gold-400 text-gold-400' : 'text-gold-300'}"></i>`;
+      lucide.createIcons();
+    }
+
+    function openArticleModal(id) {
+      const a = articlesData.find(x => x.id === id);
+      if (!a) return;
+      currentReaderArticleId = id;
+      document.getElementById('art-modal-cat').textContent = a.category;
+      document.getElementById('art-modal-meta').textContent = `Ir. Ferdynand Marthing • ${a.date} • ${a.readTime}`;
+      document.getElementById('art-modal-title').textContent = a.title;
+      readerBody.innerHTML = a.body.map(p => `<p>${p}</p>`).join('');
+      updateReaderBookmarkIcon();
+      articleModal.classList.remove('hidden');
+      articleModal.classList.add('flex');
+    }
+
+    function closeArticleModal() {
+      articleModal.classList.add('hidden');
+      articleModal.classList.remove('flex');
+    }
+
+    function toggleCurrentReaderBookmark() {
+      if (currentReaderArticleId) toggleBookmark(currentReaderArticleId);
+    }
+
+    function setReaderFontSize(size) {
+      readerBody.classList.remove('text-sm', 'text-base', 'text-lg');
+      readerBody.classList.add(size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-lg' : 'text-base');
+    }
+
+    function toggleReaderTheme() {
+      const isDark = readerContainer.classList.toggle('reader-dark');
+      const btn = document.getElementById('reader-theme-btn');
+      btn.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4 text-gold-300"></i>`;
+      lucide.createIcons();
+    }
+
+    function copyArticleLink() {
+      const url = `${window.location.href.split('#')[0]}#artikel`;
+      const temp = document.createElement('input');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Tautan artikel berhasil disalin ke clipboard.');
+    }
+
+    articleModal.addEventListener('click', e => {
+      if (e.target === articleModal) closeArticleModal();
+    });
+
+    /* -------------------- Profile Tabs -------------------- */
+    document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.profile-tab-btn').forEach(b => {
+          b.classList.remove('bg-navy-900', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-navy-900', 'text-white');
+        btn.classList.remove('text-slate-600');
+        document.querySelectorAll('.profile-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+      });
+    });
+
+    /* -------------------- E-Book Modal -------------------- */
+    const bookData = {
+      identitas: {
+        badge: 'Proyek Naskah & Pengembangan Visual',
+        title: 'Identitas Tanpa Buah',
+        synopsis: 'E-book reflektif mengenai keselarasan antara identitas, karakter, tindakan, dan buah nyata dalam kehidupan maupun kepemimpinan. Dikembangkan dengan struktur bab yang sistematis, pendekatan strategis, serta ilustrasi visual per bab.',
+        note: 'Status Katalog: Proyek naskah dan pengembangan visual (belum diberi label "Terbit").'
+      },
+      majus: {
+        badge: 'Proyek E-Book & Model Publikasi Digital',
+        title: 'Orang Majus',
+        synopsis: 'E-book bertema Orang Majus dengan pendekatan reflektif dan spiritual. Dirancang dengan model publikasi digital yang menyediakan pratinjau gratis 3–5 halaman bagi pembaca.',
+        note: 'Status Katalog: Proyek e-book dan model publikasi digital.'
+      },
+      perjalanan: {
+        badge: 'Proyek E-Book (2026)',
+        title: 'Perjalanan Ini — Satu Tahun Bersama ChatGPT',
+        synopsis: 'Dokumentasi reflektif perjalanan penggunaan ChatGPT sepanjang tahun 2026: catatan proses, evolusi gagasan, pembelajaran strategis, serta perkembangan berbagai karya tulis selama satu tahun.',
+        note: 'Status Katalog: Proyek e-book berdasarkan dokumentasi perjalanan 2026.'
+      }
+    };
+    const bookModal = document.getElementById('book-modal');
+    function openBookModal(key) {
+      const d = bookData[key];
+      if (!d) return;
+      document.getElementById('modal-badge').textContent = d.badge;
+      document.getElementById('modal-title').textContent = d.title;
+      document.getElementById('modal-synopsis').textContent = d.synopsis;
+      document.getElementById('modal-note').textContent = d.note;
+      bookModal.classList.remove('hidden');
+      bookModal.classList.add('flex');
+    }
+    function closeBookModal() {
+      bookModal.classList.add('hidden');
+      bookModal.classList.remove('flex');
+    }
+    bookModal.addEventListener('click', e => { if (e.target === bookModal) closeBookModal(); });
+
+    /* -------------------- Contact & Newsletter Form -------------------- */
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const sub = document.getElementById('subscribe-check').checked;
+      e.target.reset();
+      showToast(sub
+        ? `Terima kasih, ${name}. Pesan & langganan artikel Anda telah tercatat.`
+        : `Terima kasih, ${name}. Pesan Anda telah tercatat.`
+      );
+    });
+
+    /* -------------------- Scroll Reveal & Active Nav -------------------- */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 130) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+  </script>
+</body>
+</html>
